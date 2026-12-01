@@ -1,0 +1,31 @@
+services:
+  telegram-ssd-bot:
+    build: .
+    container_name: telegram-ssd-bot
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
+      - TZ=${TZ:-America/Sao_Paulo}
+      - API_ID=${API_ID}
+      - API_HASH=${API_HASH}
+      - TELEGRAM_STRING_SESSION=${TELEGRAM_STRING_SESSION}
+      - ALERT_DESTINATION=${ALERT_DESTINATION:-me}
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:-}
+      - ADMIN_USER_ID=${ADMIN_USER_ID:-}
+      - MAX_TERMS_PER_USER=${MAX_TERMS_PER_USER:-5}
+      - DEDUP_WINDOW_MINUTES=${DEDUP_WINDOW_MINUTES:-30}
+      - REQUIRE_PRICE_FOR_CAP=${REQUIRE_PRICE_FOR_CAP:-true}
+      - WEB_ENABLED=${WEB_ENABLED:-true}
+      - WEB_HOST=${WEB_HOST:-0.0.0.0}
+      - WEB_PORT=${WEB_PORT:-8086}
+      - WEB_PASSWORD=${WEB_PASSWORD:-}
+      - DB_PATH=${DB_PATH:-data/deals.db}
+      - KEYWORDS_FILE=${KEYWORDS_FILE:-keywords.txt}
+      - CHANNEL_HARDWARE=${CHANNEL_HARDWARE:-}
+      - CHANNEL_PERIFERICOS=${CHANNEL_PERIFERICOS:-}
+      - CHANNEL_GAMES=${CHANNEL_GAMES:-}
+    ports:
+      - "${WEB_PORT:-8086}:8086"
+    volumes:
+      - /home/anderson/telegram-ssd-bot/data:/app/data
+      - /home/anderson/telegram-ssd-bot/keywords.txt:/app/keywords.txt
